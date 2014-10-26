@@ -1,6 +1,6 @@
 # Installation
 
-Installation is simple: just make sure that the mGui folder (the one containing \_\_init\_\_.py) is on your path.
+Installation is simple: just make sure that the mGui folder (the one containing `__init__.py`) is on your path.
 
 # Importing
 
