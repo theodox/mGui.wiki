@@ -54,7 +54,81 @@ will print something like `|window23|columnLayout5|button123 was clicked'. Combi
 
 In more conventional Maya programming you'd need to create a separate callable object or function for each item in the scene, or try to pack the information into some kind of dictionary to retrieve it later.  `sender` and `tag` make this kind of task much simpler.
 
+# Customizing events
+
+You can also customize the data that gets sent along when an event argument fires. Each event contains a field called `data`, which is the dictionary that will be passed as a keyword argument set when the Event fires.  The 'sender' key is added when the event fires, but any other key-value pairs in `data` will be passed along.  So you could customize the behavior of an event by adding more metadata:
+
+     def what_is(*_, **kw):
+         print kw['sender'].tag, 'is a', kw['type']
+
+     with Window() as w: 
+         with ColumnLayout() as c:
+              for item in cmds.ls(type='transform')[:10]:
+                  b = Button(label = "select " + item, tag=item)
+                  b.command += select_clicked
+                  b.command.data['type'] = cmds.nodeType(item)
+       
+     w.show()
 
 
+# ScriptJobEvents
 
-                  
+mGui uses the same event strategy for scriptJobs. Not only is this a lot less cumbersome, it also allows you to add multiple behaviors to the same scriptJob trigger using the `+=` syntax.  This makes it easy to add or remove functionality without having to juggle too many independent scriptJobs.  The [scriptJobs](https://github.com/theodox/mGui/blob/master/mGui/scriptJobs.py) module provides pre-made classes for all of Maya's scriptJob types, so instead of 
+
+       cmds.scriptJob( e = ('selectionChanged', myFunctionOne)) 
+       cmds.scriptJob( e = ('selectionChanged', myFunctionTwo)) 
+
+in mGUi you'd invoke
+
+       sj = scriptJobs.SelectionChanged()
+       sj += myFunctionOne
+       sj += myFunctionTwo
+ 
+the scriptJobEvents can start or stop their own scriptJobs:
+
+       sj.start()
+
+and test if the scriptJob is currently running:
+
+      if not sj.running:
+          print "warning: SelectionChanged script job is inactive"
+
+# Custom Events
+
+`Event` objects are just conventional python classes. They can be a useful way to break up complex jobs into smaller pieces, particularly when you want to split out the display and processing of information. Here's a scene-analysis class that uses Events to report what it's doing during a long running operation -- some other piece of code can handle these events so that you can log to the listener, display a window, or write files to disk as appropriate without touching the actual functional code:
+    
+     class SlowSceneAnalyzer(object):
+          
+           def __init___(self):
+               self.found_transform = Event()
+               self.found_light = Event()
+               self.completed = Event()
+
+           def process():
+               for item in cmds.ls(type='transform'):
+                   do_some_long_operation(item)
+                   self.found_transform(item)  # Events are callables, so this 'fires' the event with item as an argument
+               for item in cmds.ls(type='light'):
+                   set_some_stuff(item)
+                   self.found_light(item)  # Events are callables, so this 'fires' the event with item as an argument
+               self.completed()
+
+By using events you could run this in a gui window which updated a progress bar when lights or transforms were met with -- or run the same code in a standalone while just printing to the console
+
+    def print_item(*arg, **kw):
+        print 'processed', arg
+  
+    def all_done(*_, **kw):
+        print "-" * 72
+        print done
+
+    ssa = SlowSceneAnalyzer()
+    ssa.found_transform += print_item
+    ssa.found_light += print_item
+    ssa.completed += done
+    sss.process()
+
+This is a good way to keep your display code from getting entangled with your functional code, and it makes it much easier to maintain gui and headless versions of the same tools side-by-side without a lot of if-checks.
+
+
+      
