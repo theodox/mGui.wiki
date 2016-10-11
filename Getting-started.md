@@ -13,6 +13,7 @@ The most common use case is to import everything in mGui.gui.  Depending on your
     w.show()
 
 or 
+
     import mGui.gui as gui
     with gui.Window('root') as w:
         with gui.ColumnLayout('form'):
