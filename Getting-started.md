@@ -37,20 +37,6 @@ If you'd rather use short flag names, you can regenerate your local copy of *mGu
 # New things to learn
 There are two key differences in usage. 
 
-## All controls have an explicit name
-In cmds, many controls don't have to be named explicitly. Some, like `cmds.button`, try to name themselves after the label you pass in; others (such as `cmds.textField`) are rarely named at all. 
-
-in mGui, every control should get an explicit name. While this seems like extra typing, it's how the mGui controls handle dotted access.  So in an mGui layout like this:
-
-    with ColumnLayout('root') as root:
-         Button('button1', label = 'press me')  
-         with RowLayout('bottom', numberOfChildren=2):
-              Button('cancel', label = 'cancel')
-              Button('go', label = 'activate')
-
-You could access the `go` button as `root.bottom.go`.  So the typing you spend on naming controls you get back by not having to create and manage variables for retrieving your controls later.
-
-For some controls, such as separators or passive labels, you may not want to bother creating names. If you pass 'None' as a name the control won't be accessible with dot notation but it will work normally otherwise.
 
 ## mGui objects are classes, not commands
 
