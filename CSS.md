@@ -76,7 +76,7 @@ Styles can be nested. The context manager syntax does this automatically, or
             # (the parent class of MockRedButton) it would STILL win in this example
             
             
-The context manager functionality is REUSABLE. The examples above show how nested contexts can be use to prioritize the search order for different tyles.  The other use is to activate a style for use in the creation of controls:
+The context manager functionality is REUSABLE. The examples above show how nested contexts can be use to prioritize the search order for different styles.  The other use is to activate a style for use in the creation of controls:
 
         with styles.CSS(StyledMockCtrl, width = 100, height = 100, expected = False) as outer:
             with styles.CSS(StyledMockButton, bgc = (1,0,0), size = 3, expected = None):
