@@ -56,11 +56,43 @@ mGui layout objects are python context managers, which means they support the `w
                Text(None, label = 'Header text', align = 'center')
                with ScrollLayout('scroll'):
                     with ColumnLayout('subscroll')
-                         Button('inner1', label  = 'inside a scroll layout')
-                         Button('inner2', label  = 'inside a scroll layout')
-                         Button('inner3', label  = 'inside a scroll layout')
+                         Button(label  = 'inside a scroll layout')
+                         Button(label  = 'inside a scroll layout')
+                         Button(label  = 'inside a scroll layout')
                 with RowLayout('bottom', numberOfChildren=2):
-                   Button('cancel', label = 'cancel')
-                   Button('go', label = 'activate')
+                   Button(label = 'cancel')
+                   Button(label = 'activate')
 
 In this example the window has 3 immediate children - a `Text`, a `ScrollLayout` and a `RowLayout`.  The `ScrollLayout` and the `RowLayout` have their own children. The context manager makes it obvious who belongs to whom.
+
+## Keys and addresses
+
+Managing a gui is usually kind of tedious. In vanilla Maya gui code, you frequently need to store a lot of gui widgets in variables, since that's the only way to query or edit their properties.
+
+mGui allows you to access gui widgets using a property-like syntax. Since most gui is arranged in some kind of tree (a window contains a layout, the layout contains widgets or other layouts, and so on) this allows you to get at your gui elements without a complex system of variables to track things.
+
+mGui assigns these labels based on local variables you declare as you lay out your gui.  These local variables are "captured" by the various layout context managers and become the names of the objects.  It's easier to see than to explain:
+
+     with Window(title = 'main window') as my_window:     # create a window, 'my_window'
+          with HeaderForm() as main:                      # a HeaderForm has two children
+               with VerticalForm() as header: 
+                    Text("This is an example")
+                    more_button = Button("Click for more details")   
+               with FooterForm() as body:                # a FooterForm also expects two children
+                    content_list= TextScrollList()
+                    delete_btn = Button("delete")
+
+
+      # add a handler to the 'click for details' button:
+      my_window.main.header.more_button.command += some_function
+
+      # add some items to the list
+      my_window.main.body.content_list.items = ['some stuff', 'some more stuff']
+     
+      # change the label of the delete button
+      my_window.main.body.delete_btn.label = "Remove"
+
+As you can see here the local variables are captured by the layouts and turned into property names.  This is a much easier set of data to manage than many independent individual variables.
+
+> It is worth pointing out that you want to avoid name clashes between your gui widgets and the pre-existing properties on the layouts!  
+      
