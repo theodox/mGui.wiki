@@ -79,8 +79,8 @@ mGui assigns these labels based on local variables you declare as you lay out yo
                     Text("This is an example")
                     more_button = Button("Click for more details")   
                with FooterForm() as body:                # a FooterForm also expects two children
-                    content_list= TextScrollList()
-                    delete_btn = Button("delete")
+                    content_list= TextScrollList()       # a list to hold some data
+                    delete_btn = Button("delete")        # a button to manipulate stuff
 
 
       # add a handler to the 'click for details' button:
@@ -92,7 +92,7 @@ mGui assigns these labels based on local variables you declare as you lay out yo
       # change the label of the delete button
       my_window.main.body.delete_btn.label = "Remove"
 
-As you can see here the local variables are captured by the layouts and turned into property names.  This is a much easier set of data to manage than many independent individual variables.
+As you can see here the local variables are captured by the layouts and turned into property names. These property names are _not_ the same as the underlying Maya widget names -- but that's OK. You only interact with the widgets through the mGui objects, which are grouped for you automatically. This is a much easier set of data to manage than many independent individual variables.  For items you don't care about (such as that `Text()` item, which you won't be changing again`) you don't need to store a variable if you don't want it. 
 
 > It is worth pointing out that you want to avoid name clashes between your gui widgets and the pre-existing properties on the layouts!  
       
