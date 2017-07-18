@@ -36,7 +36,7 @@ you'll get a printout like this:
 
      OrderedDict([(u'text205', window2|columnLayout21|text205), (u'textScrollList23', window2|columnLayout21|textScrollList23), (u'button43', window2|columnLayout21|button43), ('text_scroll', window2|columnLayout21|textScrollList23), ('btn', window2|columnLayout21|button43)])
 
-If you look ath the printout you'll see that the text shows up in there with a typical maya widget name like `text205`, and the other controls show up both with their maya names and the names you gave them as local variables. Most of the time you won't interact with `named_children` directly, but its sometimes useful if you're debugging or looking for an item that was created by a script rather than explicitly.
+If you look at the printout you'll see that the text shows up in there with a typical maya widget name like `text205`, and the other controls show up both with their maya names and the names you gave them as local variables. Most of the time you won't interact with `named_children` directly, but its sometimes useful if you're debugging or looking for an item that was created by a script rather than explicitly.
 
 This little example is really the core of the way mGui works.  You can do much more sophisticated layouts just by combining different layouts (Columns, Rows, Grids and so on) and filling them with controls; the visual nesting and the dot property access make it much easier to manage than the standard maya.cmds approach.
 
