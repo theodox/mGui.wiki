@@ -2,6 +2,8 @@
 
 Now that you know how to create one object, its time to make a full layout.
 
+# Nested layouts
+
 For a very simple example, we'll start with something very basic.  In the listener try this:
 
     from mGui.gui import *
@@ -14,9 +16,11 @@ For a very simple example, we'll start with something very basic.  In the listen
 
     test_window.show()
 
-That will pop up a window with an empty [textScrollList](https://help.autodesk.com/cloudhelp/2015/ENU/Maya-Tech-Docs/CommandsPython/index.html) and a button.  Neither one does anything yet, but they are a useful example.
+That will pop up a window with an empty [textScrollList](https://help.autodesk.com/cloudhelp/2015/ENU/Maya-Tech-Docs/CommandsPython/index.html) and a button.  Neither one does anything yet, but they are a useful example.  The way the code is layed out is worth noticing: unlike regular Maya.cmds, mGui uses the structure of the code (the 'with' statements) to indicate the relationship between the widgets -- the buttons, fields and whatnot -- and the structure of the layout -- the columns, rows, grids and so forth.  Here we've only got two layers of nesting but in a more graphically complex layout the nesting can make a huge difference in managing the design effectively.
 
-In regular `maya.cmds` coding you'd need to remember the names of the button and the textScrollList if you wanted to do anything else with them later. In mGui they are automatically added to the their parents as named properties. So, if you wanted to make the button's background color change you could do this:
+# Structured access
+
+Another difference is that in regular `maya.cmds` coding you'd need to remember the names of the button and the textScrollList if you wanted to do anything else with them later. In mGui they are automatically added to the their parents as named properties. So, if you wanted to make the button's background color change you could do this:
 
     test_window.root.btn.backgroundColor = (.9, .1, .1)
 
