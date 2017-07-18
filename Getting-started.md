@@ -1,6 +1,8 @@
 # Installation
 
-Installation is simple: just make sure that the mGui folder (the one containing `__init__.py`) is on your path.
+Installation is simple: just make sure that the mGui folder (the root one containing `__init__.py`, `bindings.py` and so on) is in your python path.
+
+If you want to avoid loose files you can zip the root mGui folder and add that zip to your path instead; that will work the same way.
 
 # Importing
 
@@ -20,9 +22,9 @@ or
              gui.Text('txt', label = 'Example')
     w.show()
 
-These are interchangeable
+These are interchangeable.  `mGui.gui` is designed to be safe for star imports.
 
-# Similarities to maya.cmds
+# Learning the toolkig
 
 All of the base mGui classes correspond to commands and widgets in maya.cmds. The only difference in naming is that the mGui versions (being classes) as capitalized.  Thus:
 
@@ -47,7 +49,14 @@ This is mostly a semantic issue, but `mGui.gui.Button` is a class while `cmds.bu
        b.width = len(b.label) * 10
        b.backgroundColor = (1,1,0)
 
-## layout contexts
+as opposed to 
+
+       b = cmds.button('go') 
+       cmds.button(b, e=True, label = 'some very long string')
+       cmds.button(b, e=True, width = len(cmds.button, b, q=True, label=True) * 10)
+       cmds.button(b, e=True, backgroundColor = (1,1,0))
+
+## Nested layouts
 
 mGui layout objects are python context managers, which means they support the `with` statement.  This allows you to see the scope of your layouts clearly:
 
@@ -83,7 +92,7 @@ mGui assigns these labels based on local variables you declare as you lay out yo
                     delete_btn = Button("delete")        # a button to manipulate stuff
 
 
-      # add a handler to the 'click for details' button:
+      # add a handler to the 'click for details' button, using the dotted property access
       my_window.main.header.more_button.command += some_function
 
       # add some items to the list
@@ -94,5 +103,5 @@ mGui assigns these labels based on local variables you declare as you lay out yo
 
 As you can see here the local variables are captured by the layouts and turned into property names. These property names are _not_ the same as the underlying Maya widget names -- but that's OK. You only interact with the widgets through the mGui objects, which are grouped for you automatically. This is a much easier set of data to manage than many independent individual variables.  For items you don't care about (such as that `Text()` item, which you won't be changing again`) you don't need to store a variable if you don't want it. 
 
-> It is worth pointing out that you want to avoid name clashes between your gui widgets and the pre-existing properties on the layouts!  
+> It is worth pointing out that you want to avoid name clashes between your gui widgets and the pre-existing properties on the layouts!  Don't name use local variables to name a control 'backgroundColor', for example, or you will get the backgroundColor property of the owning layout instead of the child control.
       
