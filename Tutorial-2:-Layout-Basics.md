@@ -1,7 +1,5 @@
 > This page assumes you've gone through the [[Basic Tutorial|Basic Tutorial]] page already.
 
-# Tutorial 3: Basic Layouts
-
 Now that you know how to create one object, its time to make a full layout.
 
 For a very simple example, we'll start with something very basic.  In the listener try this:
