@@ -24,7 +24,7 @@ or
 
 These are interchangeable.  `mGui.gui` is designed to be safe for star imports.
 
-# Learning the toolkig
+# Learning the toolkit
 
 All of the base mGui classes correspond to commands and widgets in maya.cmds. The only difference in naming is that the mGui versions (being classes) as capitalized.  Thus:
 
