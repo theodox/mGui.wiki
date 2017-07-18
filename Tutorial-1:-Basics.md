@@ -1,6 +1,6 @@
 > This page assumes you've followed the instructions on the [[Getting Started|Getting Started]] page. If you haven't installed mGui, you should follow the instructions there first
 
-# part 1: creating a window and messing with properties
+# Creating a window and messing with properties
 
 Windows in mGui are basically indentical to their `maya.cmds` counterparts.  In your listener, try this:
 
@@ -27,7 +27,7 @@ You can play with the window's properties using mGui property access.  Like all 
     test_window.height = 32
     test_window.title = "a slender purple window"
 
-# part 2: MGui objects vs Maya widgets
+#  MGui objects vs Maya widgets
 
 Once you're satisfied with playing with properties, try closing the window using the close box.  As expected, the window disappears.  Now type this into the listener, select it, and hit enter:
 
