@@ -1,4 +1,4 @@
-> This page assumes you've gone through the [[first tutorial|Tutorial 1:Basics]] page already.
+> This page assumes you've gone through the [[first tutorial|Tutorial 1: Basics]] page already.
 
 Now that you know how to create one object, its time to make a full layout.
 
