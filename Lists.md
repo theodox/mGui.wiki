@@ -26,4 +26,6 @@ The buttons will be replaced with new buttons numbered from 1000 to 1099.  This 
 
 # Customizing the look of a list
 
-By default, a list class will create a plain button for every item in its collection.  Usually this is not what you want.  To customize the look of the list items, you create a class derived from `lists.ItemTemplate`.  This class has a method called `widget`, which creates the actual gui items that reflect the contents of the collection.\
+By default, a list class will create a plain button for every item in its collection.  Usually this is not what you want.  To customize the look of the list items, you create a class derived from `lists.ItemTemplate`.  This class has a method called `widget`, which creates the actual gui items that reflect the contents of the collection.
+
+## WIP - continues here
