@@ -15,10 +15,10 @@ A very basic example is making a control that completely fills a layout area.  F
 
 in mGui that looks like:
 
-   with Window() as w:
-       with FillForm() as f: 
-          b = Button()
-
+    with Window() as w:
+        with FillForm() as f: 
+           b = Button()
+ 
 # The form classes
 
 Here are the preset classes in `mGui.forms` and what they do:
