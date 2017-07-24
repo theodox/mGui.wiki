@@ -17,12 +17,12 @@ These classes work like `VerticalForm` and `HorizontalForm`, except that the las
 
 ### VerticalStretchForm and HorizontalStretchForm
 These classes work like `VerticalForm` and `HorizontalForm` except that the children will _all_ resize proportionally as the form scales.  The relative sizes of the controls are fixed when the form is laid out for the first time: So in this example the buttons would have vertical proportions of 1 : 2 : 3 regardless of how big the form was:
-    
-      with VerticalStretchForm(height = 120) as v:
-          b1 = Button(height = 15)
-          b2 = Button(height = 30)
-          b3 = Button(height = 45)
-
+```python    
+with VerticalStretchForm(height = 120) as v:
+    b1 = Button(height = 15)
+    b2 = Button(height = 30)
+    b3 = Button(height = 45)
+```
 (Note that the final sizes in this case won't be 15,30, 45 but rather 20, 40, 60 -- the StretchForm will expand to be 120 pixels high and the children will stretch proportionally to match it).
 
 ### HeaderForm
