@@ -1,46 +1,78 @@
 > This tutorial assumes you've gone through the [[first|Tutorial 1: Basics]] and [[second|Tutorial 2: Simple Layouts]] tutorials already
 
-# Forms
-One of the biggest problems that maya scripters have when working with maya's native GUI tools is the infamous `formLayout` command.  It's extremely powerful giving precise control over not only the way things are placed by default but also how they react to changes in the size of a window or the the addition of new controls.  Unfortunately the command is extremely opaque -- setting up a `formLayout` correctly usually takes a lot of trial and error.  The base maya FormLayout class is present in mGui as `FormLayout`, and if you're already familiar with the way maya attaches controls to forms that syntax is reproduced (although, as usual with mGui, it looks like a property access rather than a method call).  In almost all cases, though, it's simpler and easier to use the preset classes in `mGUi.forms`.  
+One of the most tedious and time-consuming parts of laying out a gui in Maya is managing the overall structure of a window or layout. The basic layout commands like `ColumnLayout` and `RowLayout` are clunky and don't handle resizable elements very well.  Maya also provides a much more powerful tool in [formLayouts](https://knowledge.autodesk.com/search-result/caas/CloudHelp/cloudhelp/2016/ENU/Maya-Tech-Docs/CommandsPython/formLayout-html.html) -- but unfortunately the syntax for them is mind-numbing.
 
-A very basic example is making a control that completely fills a layout area.  For example, if you wanted to make a button that completely filled a window in vanilla Maya, you'd have to do this:
+mGui supports the `formLayout` command as the `FormLayout` class, using the same syntax as other mGui classes. However a much easier set of tools is available in the module `mGui.forms`.  This module makes it much simpler to layout your gui so that it responds properly when users resize windows or panels.
 
-    w = cmds.window()
-    f = cmds.formLayout()
-    b = cmds.button()
-    cmds.formLayout (f, e=True, af = (b, 'top', 0))
-    cmds.formLayout (f, e=True, af = (b, 'left', 0))
-    cmds.formLayout (f, e=True, af = (b, 'right', 0))
-    cmds.formLayout (f, e=True, af = (b, 'bottom', 0))
+For an overview of all the classes in mGui.forms, see the [[forms page|Forms]].
 
-in mGui that looks like:
+# basic forms
 
-    with Window() as w:
-        with FillForm() as f: 
-           b = Button()
- 
-# The form classes
+The big advantage of forms is that they handle resizing properly.  If you stick with ColumnLayout and RowLayout, for example, it's hard to make even something as simple as a column of checkboxes with followed by an 'accept' and a 'cancel' button which will properly resize:
+     ---------------
+     |  [] check   |
+     |  [] check   |
+     | [yes]  [no] | 
+     ---------------
+in mGui, this would look like this:
 
-Here are the preset classes in `mGui.forms` and what they do:
+     from mGui.gui import *
+     from mGui.forms import *
 
-### FillForm
-A FillForm expands its single child to completely fill itself.  If the FillForm is resized, its child will resize to fit.  This is mostly useful for providing a fixed margin around another layout or form.
+     with Window() as window:
+         with FooterForm() as main:
+             with VerticalForm() as checkboxes:
+                 one = CheckBox(label = 'one')
+                 two = CheckBox(label = 'two')
+             with HorizontalStretchForm() as footer:
+                 yes = Button('yes', width = 60)
+                 no = Button('no', width = 60)
 
-### VerticalForm and HorizontalForm
-These forms lay out their children vertically or horizontally. The first child is attached to the form (the top for a `VerticalForm`, the left side for a `HorizontalForm`,  and all children are attached left/right or top/bottom margins as appropriate. `VerticalLayout` children will resize to fit the form as it resizes horizontally, and `HorizontalLayout` children do so if it resizes vertically layout is fixed.  Children are attached to each other, so if you vertically resize a child the later controls will move as needed automatically. 
+Here's what's happening in this example:
 
-Note that if you specify a margin (see [[the margins and spacing page|Margins and Spacing]]) the last child will NOT be offset by the margin, since the form can be added to indefinitely; if you want a complete margin you should nest this in another form.
+1. the `FooterForm` creates a form which has two children. The first one is expandable, the bottom one will stick to the bottom of the window.
+2. the first child of the footer is a `VerticalForm`, which is similar to a columnLayout except that its children will resize horizontally as it scales.
+3. in that Vertical form we make two checkboxes
+4. the `HorizontalStretchForm` is the second child of the `FooterForm` created in step 1 (you can easily see this from the indents, which are very useful for understanding the structure). Because it's the footer of the FooterForm, it will move and expand with the bottom of the window.  And because it's a HorizontalStretchForm(), its children will both stretch to handle expansion in the horizontal direction.
 
-### VerticalExpandForm and HorizontalExpandForm
-These classes work like `VerticalForm` and `HorizontalForm`, except that the last child will expand with the form, being attached to the far margin.  
+# Controlling spacing
 
-### VerticalStretchForm and HorizontalStretchForm
-These classes work like `VerticalForm` and `HorizontalForm` except that the children will _all_ resize proportionally as the form scales.  The relative sizes of the controls are fixed when the form is laid out for the first time: So in this example the buttons would have vertical proportions of 1 : 2 : 3 regardless of how big the form was:
-    
-      with VerticalStretchForm(height = 120) as v:
-          b1 = Button(height = 15)
-          b2 = Button(height = 30)
-          b3 = Button(height = 45)
+Another big advantage of the forms classes is that they make it relatively easy to handle the spacing and layout of the forms themselves. Instead of trying to lay out your controls with manual placement options, nested forms can make it easy to achieve a neat, consistent layout that also works with resizable windows.
 
-(Note that the final sizes in this case won't be 15,30, 45 but rather 20, 40, 60 -- the StretchForm will expand to be 120 pixels high and the children will stretch proportionally to match it).
+If you ran the example above you'll notice that the checkboxes are very snug against the left-hand margin of the window, which does not look very nice.  mGui includes a robust set of tools for managing graphic styles in the [[mGui.styles|CSS]] module. We can use the `margin` and `spacing` features of the `CSS` class to make get those checkboxes into a more attractive location. 
+
+Here's the same example, with the addition of CSS to handle the spacing of the checkboxes
+
+     from mGui.gui import *
+     from mGui.forms import *
+     from mGui.styles import CSS
+
+     padding = CSS(None, margin = (24,12))
+
+     with Window() as window:
+         with FooterForm() as main:
+             with VerticalForm(css=padding) as checkboxes:
+                 one = CheckBox(label = 'one')
+                 two = CheckBox(label = 'two')
+             with HorizontalStretchForm() as footer:
+                 yes = Button('yes', width = 60)
+                 no = Button('no', width = 60)
+
+When you run this the VerticalForm containing the checkboxes has a 24 pixel margin on the sides and a 12 pixel margin at the top, which is much more readable.
+
+The CSS class also allows you to specify the spacing between objects in forms. You'll notice that the 'yes' and 'no' buttons are right up against each other.  We can fix that with a CSS like this:
+
+    padding = CSS(None, margin = (24,12))
+    btns = CSS(None, margin = (8,8), spacing = (4,0)
+     with Window() as window:
+         with FooterForm() as main:
+             with VerticalForm(css=padding) as checkboxes:
+                 one = CheckBox(label = 'one')
+                 two = CheckBox(label = 'two')
+             with HorizontalStretchForm( css = btns) as footer:
+                 yes = Button('yes', width = 60)
+                 no = Button('no', width = 60)
+
+Now the buttons have an 8-pixel margin between them and the window and an 8-pixel buffer (because there are _two_ 4-pixel spacings) in between them.  By consistent use of forms and CSS objects you can keep your guis neat with a minimum of effort -- and keep the visual style information disentangled from the logical structure of the gui.
+
 
