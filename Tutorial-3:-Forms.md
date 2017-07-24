@@ -6,7 +6,7 @@ mGui supports the `formLayout` command as the `FormLayout` class, using the same
 
 For an overview of all the classes in mGui.forms, see the [[forms page|Forms]].
 
-# basic forms
+# Basic forms
 
 The big advantage of forms is that they handle resizing properly.  If you stick with ColumnLayout and RowLayout, for example, it's hard to make even something as simple as a column of checkboxes with followed by an 'accept' and a 'cancel' button which will properly resize:
      ---------------
