@@ -17,19 +17,19 @@ The big advantage of forms is that they handle resizing properly.  If you stick 
       ---------------
 
 in mGui, this would look like this:
+```python
+from mGui.gui import *
+from mGui.forms import *
 
-     from mGui.gui import *
-     from mGui.forms import *
-
-     with Window() as window:
-         with FooterForm() as main:
-             with VerticalForm() as checkboxes:
-                 one = CheckBox(label = 'one')
-                 two = CheckBox(label = 'two')
-             with HorizontalStretchForm() as footer:
-                 yes = Button('yes', width = 60)
-                 no = Button('no', width = 60)
-
+with Window() as window:
+    with FooterForm() as main:
+        with VerticalForm() as checkboxes:
+            one = CheckBox(label = 'one')
+            two = CheckBox(label = 'two')
+        with HorizontalStretchForm() as footer:
+            yes = Button('yes', width = 60)
+            no = Button('no', width = 60)
+```
 Here's what's happening in this example:
 
 1. the `FooterForm` creates a form which has two children. The first one is expandable, the bottom one will stick to the bottom of the window.
@@ -44,37 +44,37 @@ Another big advantage of the forms classes is that they make it relatively easy 
 If you ran the example above you'll notice that the checkboxes are very snug against the left-hand margin of the window, which does not look very nice.  mGui includes a robust set of tools for managing graphic styles in the [[mGui.styles|CSS]] module. We can use the `margin` and `spacing` features of the `CSS` class to make get those checkboxes into a more attractive location. 
 
 Here's the same example, with the addition of CSS to handle the spacing of the checkboxes
+```python
+from mGui.gui import *
+from mGui.forms import *
+from mGui.styles import CSS
 
-     from mGui.gui import *
-     from mGui.forms import *
-     from mGui.styles import CSS
+padding = CSS(None, margin = (24,12))
 
-     padding = CSS(None, margin = (24,12))
-
-     with Window() as window:
-         with FooterForm() as main:
-             with VerticalForm(css=padding) as checkboxes:
-                 one = CheckBox(label = 'one')
-                 two = CheckBox(label = 'two')
-             with HorizontalStretchForm() as footer:
-                 yes = Button('yes', width = 60)
-                 no = Button('no', width = 60)
-
+with Window() as window:
+    with FooterForm() as main:
+        with VerticalForm(css=padding) as checkboxes:
+            one = CheckBox(label = 'one')
+            two = CheckBox(label = 'two')
+        with HorizontalStretchForm() as footer:
+            yes = Button('yes', width = 60)
+            no = Button('no', width = 60)
+```
 When you run this the VerticalForm containing the checkboxes has a 24 pixel margin on the sides and a 12 pixel margin at the top, which is much more readable.
 
 The CSS class also allows you to specify the spacing between objects in forms. You'll notice that the 'yes' and 'no' buttons are right up against each other.  We can fix that with a CSS like this:
-
-    padding = CSS(None, margin = (24,12))
-    btns = CSS(None, margin = (8,8), spacing = (4,0)
-     with Window() as window:
-         with FooterForm() as main:
-             with VerticalForm(css=padding) as checkboxes:
-                 one = CheckBox(label = 'one')
-                 two = CheckBox(label = 'two')
-             with HorizontalStretchForm( css = btns) as footer:
-                 yes = Button('yes', width = 60)
-                 no = Button('no', width = 60)
-
+```python
+padding = CSS(None, margin = (24,12))
+btns = CSS(None, margin = (8,8), spacing = (4,0)
+with Window() as window:
+    with FooterForm() as main:
+        with VerticalForm(css=padding) as checkboxes:
+            one = CheckBox(label = 'one')
+            two = CheckBox(label = 'two')
+        with HorizontalStretchForm( css = btns) as footer:
+            yes = Button('yes', width = 60)
+            no = Button('no', width = 60)
+```
 Now the buttons have an 8-pixel margin between them and the window and an 8-pixel buffer (because there are _two_ 4-pixel spacings) in between them.  By consistent use of forms and CSS objects you can keep your guis neat with a minimum of effort -- and keep the visual style information disentangled from the logical structure of the gui.
 
 
