@@ -9,11 +9,13 @@ For an overview of all the classes in mGui.forms, see the [[forms page|Forms]].
 # Basic forms
 
 The big advantage of forms is that they handle resizing properly.  If you stick with ColumnLayout and RowLayout, for example, it's hard to make even something as simple as a column of checkboxes with followed by an 'accept' and a 'cancel' button which will properly resize:
-     ---------------
-     |  [] check   |
-     |  [] check   |
-     | [yes]  [no] | 
-     ---------------
+
+      ---------------
+      |  [] check   |
+      |  [] check   |
+      | [yes]  [no] | 
+      ---------------
+
 in mGui, this would look like this:
 
      from mGui.gui import *
