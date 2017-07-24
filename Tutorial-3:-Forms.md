@@ -65,7 +65,7 @@ When you run this the VerticalForm containing the checkboxes has a 24 pixel marg
 The CSS class also allows you to specify the spacing between objects in forms. You'll notice that the 'yes' and 'no' buttons are right up against each other.  We can fix that with a CSS like this:
 ```python
 padding = CSS(None, margin = (24,12))
-btns = CSS(None, margin = (8,8), spacing = (4,0)
+btns = CSS(None, margin = (8,8), spacing = (4,0))
 with Window() as window:
     with FooterForm() as main:
         with VerticalForm(css=padding) as checkboxes:
