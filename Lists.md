@@ -16,11 +16,11 @@ w.show()
 ```
 This will create what looks like an empty window.  However typing this into the listener:
 ```python
-w.example.collection.set_collection (range(100))
+w.example.collection.set_collection(range(100))
 ```
 The empty window will show 100 buttons, numbered from 0 to 99, arranged in a vertical scroll field.  If you do this:
 ```python
-w.example.collection.set_collection( range(1000, 1100))
+w.example.collection.set_collection(range(1000, 1100))
 ```
 The buttons will be replaced with new buttons numbered from 1000 to 1099.  This isn't a very useful example, but it illustrates the key point about lists -- that their appearance is separated from their contents.  Changing the collection automatically updates the visuals.
 
