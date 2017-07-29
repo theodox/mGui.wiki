@@ -51,3 +51,8 @@ Now pressing the button prints out a message and creates a cube.  You can disabl
 
 will remove the printout but keep creating cubes.
 
+## example 2: handlers
+
+You may have noticed that the handler functions both used the signature `(*args, **kwargs)`
+
+#WIP
