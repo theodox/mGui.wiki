@@ -26,8 +26,28 @@ Lets start with the classic button handler.
              b.command += handler
     w.show()
 
-this will create a window with a single button, that when pressed prints out a message.  The important line is:
+This defines a function called `handler` which is attached to the button.  The important line is:
 
     b.command += handler
 
-which means "add the handler to the buttons command event"
+This means that we are attaching the handler function to the button's command event.  The "+=" is there because we can, if we want to, attach more than one function to a particular event; this simplifies the business of doing multiple things -- altering the Maya scene, showing or hiding controls, and providing feedback to the user -- with one interaction.  To test it out, change the example so it looks like this:
+
+    def handler(*args, **kwargs):
+        print "I was pressed"
+
+   def other_handler(*args, **kwargs):
+       cmds.polyCube()
+
+    with Window() as w:
+         with FillForm() as f:
+             b = Button("press me")
+             b.command += handler
+             b.command += other_handler
+    w.show()
+
+Now pressing the button prints out a message and creates a cube.  You can disable one or the other of these functions using "-="; for example
+
+   b.command -= handler
+
+will remove the printout but keep creating cubes.
+
