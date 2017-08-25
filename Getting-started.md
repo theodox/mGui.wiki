@@ -1,8 +1,8 @@
 # Installation
 
-Installation is simple: just make sure that the mGui folder (the root one containing `__init__.py`, `bindings.py` and so on) is in your python path.
+Installation is simple: just make sure that the mGui folder (the root one containing `__init__.py`, `bindings.py` and so on) is in your python path.  
 
-If you want to avoid loose files you can zip the root mGui folder and add that zip to your path instead; that will work the same way.
+If you want to avoid loose files you can zip the root mGui folder and add that zip to your path instead; that will work the same way. If you downloaded a zipped copy of the repo from CreativeCrash, just put that zip into a folder on your Maya python path. 
 
 # Importing
 
