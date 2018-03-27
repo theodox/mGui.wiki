@@ -32,6 +32,7 @@ This defines a function called `handler` which is attached to the button.  The i
 
 This means that we are attaching the handler function to the button's command event.  The "+=" is there because we can, if we want to, attach more than one function to a particular event; this simplifies the business of doing multiple things -- altering the Maya scene, showing or hiding controls, and providing feedback to the user -- with one interaction.  To test it out, change the example so it looks like this:
 
+```
     def handler(*args, **kwargs):
         print "I was pressed"
 
@@ -44,6 +45,7 @@ This means that we are attaching the handler function to the button's command ev
              b.command += handler
              b.command += other_handler
     w.show()
+```
 
 Now pressing the button prints out a message and creates a cube.  You can disable one or the other of these functions using "-="; for example
 
