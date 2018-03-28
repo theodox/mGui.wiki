@@ -13,44 +13,46 @@ mGui tries to address all three of these problems with its [[event mechanism||Ev
 ## example 1: the basics
 
 Lets start with the classic button handler.  
+```python
+from mGui.gui import *
+from mGui.forms import *
 
-    from mGui.gui import *
-    from mGui.forms import *
+def handler(*args, **kwargs):
+    print "I was pressed"
 
-    def handler(*args, **kwargs):
-        print "I was pressed"
-
-    with Window() as w:
-         with FillForm() as f:
-             b = Button("press me")
-             b.command += handler
-    w.show()
-
+with Window() as w:
+    with FillForm() as f:
+        b = Button("press me")
+        b.command += handler
+w.show()
+```
 This defines a function called `handler` which is attached to the button.  The important line is:
-
-    b.command += handler
-
+```python
+b.command += handler
+```
 This means that we are attaching the handler function to the button's command event.  The "+=" is there because we can, if we want to, attach more than one function to a particular event; this simplifies the business of doing multiple things -- altering the Maya scene, showing or hiding controls, and providing feedback to the user -- with one interaction.  To test it out, change the example so it looks like this:
 
+```python
+def handler(*args, **kwargs):
+    print "I was pressed"
+
+def other_handler(*args, **kwargs):
+    cmds.polyCube()
+
+with Window() as w:
+    with FillForm() as f:
+        b = Button("press me")
+        b.command += handler
+        b.command += other_handler
+w.show()
 ```
-    def handler(*args, **kwargs):
-        print "I was pressed"
 
-   def other_handler(*args, **kwargs):
-       cmds.polyCube()
+Now pressing the button prints out a message and creates a cube.  You can disable one or the other of these functions using "-=".
 
-    with Window() as w:
-         with FillForm() as f:
-             b = Button("press me")
-             b.command += handler
-             b.command += other_handler
-    w.show()
+For example:
+```python
+b.command -= handler
 ```
-
-Now pressing the button prints out a message and creates a cube.  You can disable one or the other of these functions using "-="; for example
-
-   b.command -= handler
-
 will remove the printout but keep creating cubes.
 
 ## example 2: handlers
