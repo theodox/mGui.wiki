@@ -55,8 +55,42 @@ b.command -= handler
 ```
 will remove the printout but keep creating cubes.
 
-## example 2: handlers
+## example 2: senders
 
-You may have noticed that the handler functions both used the signature `(*args, **kwargs)`
+You may have noticed that the handler functions both used the signature `(*args, **kwargs)`.  There's nothing magical here, that's just the [standard python syntax for "some number of arguments, followed by some number of keywords"](https://pythontips.com/2013/08/04/args-and-kwargs-in-python-explained).  
 
-#WIP
+mGui uses this form for **all** callback functions.  This allows mGui to automatically tell your callbacks which object actually fired the callback -- something which takes a good bit of extra work in ordinary Maya usage. For example, say you have a number of buttons which do _basically_ the same thing.  You don't want to write a custom function for each of them -- ideally you'd like to reuse the functionality.  
+
+To make this easier, mGui includes a reference to the sending object in the `**kwargs` that are passed to the handler.  So in the case of multiple similar buttons, you could  extend the example above like this:
+
+```python
+def handler(*args, **kwargs):
+    print kwargs['sender'], "was pressed"
+
+with Window() as w:
+    with VerticalForm() as f:
+        top = Button("top")
+        bottom = Buttom("bottom")
+        top.command += handler
+        bottom.command += handler
+w.show()
+```
+
+In this case the printout will look like a regular maya widget path, something like `window1|formLayout2|top` or something similar.  However that's only because mGui objects return the path to their widgets if you print them -- the `kwargs['sender']` contains the mGui object itself, not just a string -- so you can immediately reference all of the sender's properties in your handler.  For example, this would toggle the background colors of the buttons between red and dark gray:
+
+```python
+def handler(*args, **kwargs):
+    btn = kwargs['sender']
+    if btn.backgroundColor == (1,0,0):
+       btn.backgroundColor = (0.2, 0.2, 0.2)
+    else:
+       btn.backgroundColor = (1,0,0)
+
+with Window() as w:
+    with VerticalForm() as f:
+        top = Button("top")
+        bottom = Buttom("bottom")
+        top.command += handler
+        bottom.command += handler
+w.show()
+```
