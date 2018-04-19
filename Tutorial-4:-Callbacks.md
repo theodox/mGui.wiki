@@ -64,22 +64,22 @@ mGui uses this form for **all** callback functions.  This allows mGui to automat
 To make this easier, mGui includes a reference to the sending object in the `**kwargs` that are passed to the handler.  So in the case of multiple similar buttons, you could  extend the example above like this:
 
 ```python
-def handler(*args, **kwargs):
+def print_handler(*args, **kwargs):
     print kwargs['sender'], "was pressed"
 
 with Window() as w:
     with VerticalForm() as f:
         top = Button("top")
         bottom = Buttom("bottom")
-        top.command += handler
-        bottom.command += handler
+        top.command += print_handler
+        bottom.command += print_handler
 w.show()
 ```
 
 In this case the printout will look like a regular maya widget path, something like `window1|formLayout2|top` or something similar.  However that's only because mGui objects return the path to their widgets if you print them -- the `kwargs['sender']` contains the mGui object itself, not just a string -- so you can immediately reference all of the sender's properties in your handler.  For example, this would toggle the background colors of the buttons between red and dark gray:
 
 ```python
-def handler(*args, **kwargs):
+def color_handler(*args, **kwargs):
     btn = kwargs['sender']
     if btn.backgroundColor == (1,0,0):
        btn.backgroundColor = (0.2, 0.2, 0.2)
@@ -90,7 +90,7 @@ with Window() as w:
     with VerticalForm() as f:
         top = Button("top")
         bottom = Buttom("bottom")
-        top.command += handler
-        bottom.command += handler
+        top.command += color_handler
+        bottom.command += color_handler
 w.show()
 ```
