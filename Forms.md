@@ -31,7 +31,7 @@ A `HeaderForm` is a similar to a `VerticalExpandForm`, but it takes only two chi
 ### FooterForm
 Like `HeaderForm`, a `FooterForm` takes only two children. The first is glued to the top of the form and the second is glued to the bottom.  This is useful, for example, if you want a set of buttons to follow the bottom edge of a window as it's resized.
 
-### NavFrom
+### NavForm
 A `NavForm` works like a HeaderForm, except that the fixed pane is on the left rather than the top.  It's useful for master-detail views, for example a list of objects in the fixed left-hand pane and details about the selected object in the expandable righthand pane.
 
 ### VerticalThreePane and HorizontalThreePane
