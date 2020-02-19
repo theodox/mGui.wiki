@@ -22,7 +22,7 @@ That will pop up a window with an empty [textScrollList](https://help.autodesk.c
 
 Another difference is that in regular `maya.cmds` coding you'd need to remember the names of the button and the textScrollList if you wanted to do anything else with them later. In mGui they are automatically added to the their parents as named properties. So, if you wanted to make the button's background color change you could do this:
 ```python
-test_window.root.btn.backgroundColor = (.9, .1, .1)
+test_window.root.button.backgroundColor = (.9, .1, .1)
 ```
 or you could change the height of the textScrollList with
 ```python    
